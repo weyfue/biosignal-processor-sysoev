@@ -37,19 +37,13 @@ def error_response(message: str, status_code: int = 400) -> JSONResponse:
                         content={"status": "error", "message": message})
 
 def split_line(line: str) -> list[str]:
-    """Разбивает строку на столбцы по , ; табуляции или пробелам."""
+    """Разбивает строку на столбцы по табуляции или пробелам."""
     for sep in config.COLUMN_SEPARATORS:
         if sep in line:
             return [part.strip() for part in line.split(sep) if part.strip()]
     return line.split()
 
 def parse_signal(text: str, column: int) -> list[float]:
-    """Извлекает из текста столбец отсчётов.
-
-    Файл может содержать один или несколько столбцов чисел. Первая строка,
-    если она не числовая, считается заголовком и пропускается. Пустые строки
-    игнорируются.
-    """
     values: list[float] = []
     lines = [ln for ln in text.strip().splitlines() if ln.strip()]
     for number, line in enumerate(lines, start=1):
